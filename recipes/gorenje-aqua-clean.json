@@ -1,0 +1,175 @@
+{
+	"schemaVersion": 1,
+	"id": "gorenje-aqua-clean",
+	"title": "Čistenie rúry Gorenje – Aqua Clean",
+	"description": "Gorenje BSA6737ORAW · podľa návodu, strana 32 · 80 °C / 30 minút + ručné dočistenie",
+	"servings": 1,
+	"ingredients": [
+		{
+			"name": "teplá voda",
+			"amount": "400 ml na jeden cyklus"
+		},
+		{
+			"name": "mydlová voda",
+			"amount": "na ručné dočistenie"
+		},
+		{
+			"name": "čistá voda",
+			"amount": "na záverečné utretie"
+		},
+		{
+			"name": "plytký plech na pečenie",
+			"amount": "1 ks"
+		},
+		{
+			"name": "ochranné rukavice",
+			"amount": "1 pár"
+		},
+		{
+			"name": "mäkká handrička",
+			"amount": "na utretie"
+		}
+	],
+	"resourceCapacities": {
+		"cook": 1,
+		"oven": 1
+	},
+	"preCookingNote": "Podľa originálneho návodu Gorenje BSA6737ORAW, str. 32. Rúra musí byť pred spustením úplne vychladnutá. Program je najúčinnejší pri pravidelnom používaní po pečení. Doba chladnutia a ručného čistenia je individuálna.",
+	"tasks": [
+		{
+			"id": "cool",
+			"title": "Počkaj, kým rúra úplne vychladne",
+			"durationSeconds": 60,
+			"resources": [
+				"oven"
+			],
+			"kind": "EVENT",
+			"instruction": "Program Aqua Clean spúšťaj výhradne v úplne vychladnutej rúre. Ak je ešte teplá, počkaj; potvrď až po úplnom vychladnutí.",
+			"actionLabel": "RÚRA JE STUDENÁ"
+		},
+		{
+			"id": "remove-residue",
+			"title": "Odstráň viditeľné nečistoty",
+			"durationSeconds": 180,
+			"dependsOn": [
+				"cool"
+			],
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"kind": "EVENT",
+			"instruction": "Odstráň všetky viditeľné nečistoty a zvyšky jedla z vnútra rúry.",
+			"actionLabel": "HOTOVO"
+		},
+		{
+			"id": "water",
+			"title": "Vlož plytký plech a nalej 400 ml vody",
+			"durationSeconds": 60,
+			"dependsOn": [
+				"remove-residue"
+			],
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"kind": "EVENT",
+			"instruction": "Zasuň plytký plech na pečenie do prvého vodidla odspodu a nalej doň 400 ml teplej vody. Vodu nelej na dno rúry.",
+			"actionLabel": "HOTOVO"
+		},
+		{
+			"id": "start",
+			"title": "Spusť Aqua Clean pri 80 °C",
+			"durationSeconds": 30,
+			"dependsOn": [
+				"water"
+			],
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"kind": "EVENT",
+			"instruction": "Zatvor dvierka. Ovládačom režimu zvoľ Aqua Clean, ovládačom teploty nastav 80 °C a spusti program. Potvrď hneď po spustení, nie až po nahriatí. Od potvrdenia beží 30-minútový časovač.",
+			"actionLabel": "PROGRAM SPUSTENÝ"
+		},
+		{
+			"id": "clean-cycle",
+			"title": "Aqua Clean – 30 minút",
+			"durationSeconds": 1800,
+			"dependsOn": [
+				"start"
+			],
+			"resources": [
+				"oven"
+			],
+			"kind": "WAIT",
+			"instruction": "Nechaj program bežať 30 minút pri 80 °C. Dvierka nechaj zatvorené."
+		},
+		{
+			"id": "stop",
+			"title": "Vypni rúru a vyber plech",
+			"durationSeconds": 60,
+			"dependsOn": [
+				"clean-cycle"
+			],
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"kind": "EVENT",
+			"instruction": "Vypni ohrev. Opatrne otvor dvierka, dávaj pozor na horúcu paru a pomocou ochranných rukavíc vyber plech; môže v ňom zostať horúca voda. Polož ho na žiaruvzdornú podložku.",
+			"actionLabel": "RÚRA VYPNUTÁ, PLECH VYBRATÝ"
+		},
+		{
+			"id": "wipe",
+			"title": "Utri škvrny mydlovou vodou",
+			"durationSeconds": 300,
+			"dependsOn": [
+				"stop"
+			],
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"kind": "EVENT",
+			"instruction": "Keď je vnútro bezpečné na ručné čistenie, odstráň zmäknuté škvrny mäkkou vlhkou handričkou a mydlovou vodou. Nepoužívaj abrazívne prostriedky.",
+			"actionLabel": "HOTOVO"
+		},
+		{
+			"id": "rinse",
+			"title": "Utri vnútro čistou vlhkou handričkou",
+			"durationSeconds": 180,
+			"dependsOn": [
+				"wipe"
+			],
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"kind": "EVENT",
+			"instruction": "Dôkladne utri vnútro čistou vlhkou handričkou, aby nezostali zvyšky čistiaceho prostriedku.",
+			"actionLabel": "HOTOVO"
+		},
+		{
+			"id": "check",
+			"title": "Skontroluj výsledok čistenia",
+			"durationSeconds": 30,
+			"dependsOn": [
+				"rinse"
+			],
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"kind": "EVENT",
+			"instruction": "Ak zostali odolné škvrny, po skončení scenára nechaj rúru úplne vychladnúť a spusti tento scenár znova. Inak je čistenie hotové.",
+			"actionLabel": "HOTOVO"
+		}
+	],
+	"troubleshooting": [
+		{
+			"problem": "Zostali odolné nečistoty",
+			"advice": "Po úplnom vychladnutí rúry zopakuj celý scenár s novými 400 ml teplej vody."
+		}
+	]
+}

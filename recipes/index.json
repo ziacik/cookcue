@@ -90,6 +90,12 @@
 			"version": 1,
 			"file": "hasselback-potatoes.json",
 			"minAppVersion": 1
+		},
+		{
+			"id": "gorenje-aqua-clean",
+			"version": 1,
+			"file": "gorenje-aqua-clean.json",
+			"minAppVersion": 1
 		}
 	]
 }
