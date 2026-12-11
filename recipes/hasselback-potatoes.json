@@ -1,0 +1,250 @@
+{
+	"schemaVersion": 1,
+	"id": "hasselback-potatoes",
+	"title": "Hasselback zemiaky",
+	"description": "Ošúpané, na tenké plátky narezané zemiaky z rúry s tymianom a maslom",
+	"servings": 1,
+	"ingredients": [
+		{
+			"name": "zemiaky (stredne veľké, podobnej veľkosti)",
+			"amount": "300 g (1–2 ks)"
+		},
+		{
+			"name": "olej (repkový alebo slnečnicový)",
+			"amount": "1 PL"
+		},
+		{
+			"name": "maslo",
+			"amount": "10–15 g"
+		},
+		{
+			"name": "soľ",
+			"amount": "podľa chuti"
+		},
+		{
+			"name": "mleté čierne korenie",
+			"amount": "podľa chuti"
+		},
+		{
+			"name": "sušený tymian",
+			"amount": "štipka na zemiak"
+		},
+		{
+			"name": "cesnak",
+			"amount": "1 malý strúčik (voliteľné)"
+		},
+		{
+			"name": "Syrokrém",
+			"amount": "1–2 ČL (voliteľné)"
+		}
+	],
+	"resourceCapacities": {
+		"cook": 1,
+		"oven": 1,
+		"sink": 1
+	},
+	"preCookingNote": "Klasická rúra, horný a dolný ohrev, 210 °C. Bez mikrovlnky a predvárania. Priprav ostrý nôž, dve drevené paličky hrubé 5–7 mm, štetec, plech a papier na pečenie. Samotné pečenie trvá orientačne 50–60 minút podľa veľkosti zemiakov.",
+	"tasks": [
+		{
+			"id": "start-oven",
+			"title": "Zapni rúru na 210 °C",
+			"durationSeconds": 30,
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"instruction": "Nastav horný a dolný ohrev na 210 °C. Rošt daj do strednej polohy. Rúra sa bude nahrievať počas prípravy."
+		},
+		{
+			"id": "peel",
+			"title": "Ošúp zemiaky",
+			"durationSeconds": 180,
+			"dependsOn": [
+				"start-oven"
+			],
+			"resources": [
+				"cook",
+				"sink"
+			],
+			"skill": "PEELING",
+			"instruction": "Ošúp približne 300 g zemiakov. Vyber podobne veľké kusy, aby sa prepiekli naraz."
+		},
+		{
+			"id": "slice",
+			"title": "Odrež spodok a narež plátky",
+			"durationSeconds": 300,
+			"dependsOn": [
+				"peel"
+			],
+			"resources": [
+				"cook"
+			],
+			"skill": "KNIFE",
+			"instruction": "Zo spodku každého zemiaka odrež tenký plátok (asi 3–5 mm), aby stabilne ležal. Po bokoch polož paličky hrubé 5–7 mm. Ostrým nožom urob priečne zárezy každých 1–2 mm. Naspodku nechaj 5–7 mm neprekrojených; pri zaoblených koncoch rež opatrnejšie."
+		},
+		{
+			"id": "rinse-dry",
+			"title": "Opláchni a dôkladne osuš",
+			"durationSeconds": 120,
+			"dependsOn": [
+				"slice"
+			],
+			"resources": [
+				"cook",
+				"sink"
+			],
+			"instruction": "Zemiaky opláchni studenou vodou aj medzi zárezmi bez násilného roztvárania. Dôkladne ich osuš papierovou utierkou; povrch nemá byť mokrý."
+		},
+		{
+			"id": "season",
+			"title": "Potri olejom a okoreň",
+			"durationSeconds": 120,
+			"dependsOn": [
+				"rinse-dry"
+			],
+			"resources": [
+				"cook"
+			],
+			"instruction": "Polož zemiaky na plech s papierom na pečenie zárezmi nahor. Potri ich približne polovicou oleja, aj medzi zárezmi, kam sa dá dostať bez lámania. Osoľ, pridaj trochu čierneho korenia a štipku sušeného tymianu na každý zemiak (rozdrv ho medzi prstami). Zvyšný olej si nechaj na druhé potretie."
+		},
+		{
+			"id": "oven-ready",
+			"title": "Skontroluj nahriatie rúry",
+			"durationSeconds": 120,
+			"dependsOn": [
+				"season"
+			],
+			"resources": [
+				"oven"
+			],
+			"kind": "EVENT",
+			"instruction": "Rúra musí byť nahriata na 210 °C. Ak už je, potvrď hneď; inak počkaj na kontrolku alebo signál rúry.",
+			"actionLabel": "RÚRA JE NAHRIATA"
+		},
+		{
+			"id": "load",
+			"title": "Vlož zemiaky do rúry",
+			"durationSeconds": 30,
+			"dependsOn": [
+				"oven-ready"
+			],
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"kind": "EVENT",
+			"instruction": "Vlož plech na stredný rošt. Peč odkryté, pri 210 °C. Potvrď až po vložení plechu a zatvorení dvierok – od tohto momentu sa počíta pečenie.",
+			"actionLabel": "ZEMIAKY SÚ V RÚRE"
+		},
+		{
+			"id": "bake-first",
+			"title": "Peč 25 minút",
+			"durationSeconds": 1500,
+			"dependsOn": [
+				"load"
+			],
+			"resources": [
+				"oven"
+			],
+			"kind": "WAIT",
+			"instruction": "Peč pri 210 °C, horný a dolný ohrev. Zárezy sa postupne začnú roztvárať."
+		},
+		{
+			"id": "brush-oil",
+			"title": "Potri znovu olejom",
+			"durationSeconds": 60,
+			"dependsOn": [
+				"bake-first"
+			],
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"instruction": "Opatrne povytiahni plech alebo ho polož na žiaruvzdornú podložku. Zvyšným olejom potri aj vnútro roztvorených zárezov. Podľa potreby trochu dosoľ. Plech vráť do rúry a potvrď."
+		},
+		{
+			"id": "bake-second",
+			"title": "Peč ďalších 20 minút",
+			"durationSeconds": 1200,
+			"dependsOn": [
+				"brush-oil"
+			],
+			"resources": [
+				"oven"
+			],
+			"kind": "WAIT",
+			"instruction": "Pokračuj pri 210 °C. Ku koncu priprav 10–15 g masla, ktoré môžeš rozpustiť, a voliteľne pretlačený cesnak."
+		},
+		{
+			"id": "brush-butter",
+			"title": "Potri maslom",
+			"durationSeconds": 60,
+			"dependsOn": [
+				"bake-second"
+			],
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"instruction": "Po približne 45 minútach pečenia potri zemiaky rozpusteným maslom, najmä medzi plátkami. Voliteľne pridaj trochu pretlačeného cesnaku. Vráť plech do rúry a potvrď. Ak sú už okraje veľmi tmavé, pri ďalšom pečení ich voľne prekry alobalom."
+		},
+		{
+			"id": "bake-final",
+			"title": "Dopeč 5 minút",
+			"durationSeconds": 300,
+			"dependsOn": [
+				"brush-butter"
+			],
+			"resources": [
+				"oven"
+			],
+			"kind": "WAIT",
+			"allowEarlyCompletion": true,
+			"instruction": "Dopeč pri 210 °C. Sleduj farbu tenkých plátkov; ak sú už dostatočne zlaté, môžeš prejsť na kontrolu skôr."
+		},
+		{
+			"id": "check",
+			"title": "Skontroluj mäkkosť a chrumkavosť",
+			"durationSeconds": 30,
+			"dependsOn": [
+				"bake-final"
+			],
+			"resources": [
+				"oven"
+			],
+			"kind": "EVENT",
+			"instruction": "Pichni špajdľu alebo tenký nôž do najhrubšej časti pri spodku zemiaka. Má prejsť ľahko a okraje majú byť zlaté a chrumkavé. Ak ešte nie sú hotové, peč ďalších 5 minút. Ak sú už tmavé, ale stred je tvrdý, voľne ich prekry alobalom a dopekaj pri 190 °C.",
+			"actionLabel": "HOTOVÉ",
+			"retryActionLabel": "EŠTE 5 MINÚT",
+			"retryAfterSeconds": 300,
+			"retryInstruction": "Peč ďalších 5 minút; potom opäť skontroluj stred aj farbu."
+		},
+		{
+			"id": "serve",
+			"title": "Vyber a podávaj",
+			"durationSeconds": 60,
+			"dependsOn": [
+				"check"
+			],
+			"resources": [
+				"cook",
+				"oven"
+			],
+			"instruction": "Vyber plech a vypni rúru. Voliteľne pridaj malé množstvo Syrokrému až na horúce upečené zemiaky, ideálne na niekoľko miest alebo vedľa na namáčanie, aby zostali chrumkavé. Podávaj hneď."
+		}
+	],
+	"troubleshooting": [
+		{
+			"problem": "Zárezy sa neroztvorili",
+			"advice": "Potri ich olejom po prvých 25 minútach. Nabudúce rež hlbšie, ale nechaj 5–7 mm pevného spodku."
+		},
+		{
+			"problem": "Okraje sú tmavé, vnútro tvrdé",
+			"advice": "Voľne prekry alobalom, zníž teplotu na 190 °C a dopekaj po 5 minútach, kým stred nezmäkne."
+		},
+		{
+			"problem": "Zemiaky nie sú chrumkavé",
+			"advice": "Pred pečením ich dôkladne osuš, peč odkryté, nepreplňuj plech a pri druhom potretí dostaň olej medzi plátky. Syrokrém pridaj iba v malom množstve po upečení."
+		}
+	]
+}

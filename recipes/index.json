@@ -84,6 +84,12 @@
 			"version": 2,
 			"file": "lumbar-back-exercises.json",
 			"minAppVersion": 10
+		},
+		{
+			"id": "hasselback-potatoes",
+			"version": 1,
+			"file": "hasselback-potatoes.json",
+			"minAppVersion": 1
 		}
 	]
 }
